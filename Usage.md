@@ -4,38 +4,41 @@
  
 ![](https://github.com/remingtonsexton/BADASS2/blob/master/images/BADASS_usage_1.png)
 
-**fit_reg**: *tuple/list of length (2,)*; *Default: (4400,5800) # Hb/[OIII]/Mg1b/FeII region* ; the minimum and maximum desired fitting wavelength in angstroms, for example (4400,7000).  This is passed to the `determine_fit_reg()` function to check if this region is valid and and which emission lines to fit.
+**`fit_reg`**: *tuple/list of length (2,)*; *Default: (4400,5800) # Hb/[OIII]/Mg1b/FeII region* ; the minimum and maximum desired fitting wavelength in angstroms, for example (4400,7000).  This is passed to the `determine_fit_reg()` function to check if this region is valid and and which emission lines to fit.
 
-**good_thresh**: *float [0.0,1.0]*; *Default: 0.0*; the cutoff for minimum fraction of "good" pixels (determined by SDSS) within the fitting range to allow for fitting of a given spectrum.  If the spectrum has fewer good pixels than this value, BADASS skips over it and moves onto the next spectrum.
+**`good_thresh`**: *float [0.0,1.0]*; *Default: 0.0*; the cutoff for minimum fraction of "good" pixels (determined by SDSS) within the fitting range to allow for fitting of a given spectrum.  If the spectrum has fewer good pixels than this value, BADASS skips over it and moves onto the next spectrum.
 
-**test_outflows**: *bool*; *Default: True*; if *False*, BADASS does not test for outflows and instead does whatever you tell it to. if *True*, BADASS performs maximum likelihood fitting of outflows, using monte carlo bootstrap fitting to determine uncertainties, and uses the BADASS prescription for determining the presence of outflows.  If all of the BADASS outflow criteria are satisfied, the final model includes outflow components.  The BADASS outflow criteria to justify the inclusion of outflow components are the following:
+**`test_outflows`**: *bool*; *Default: True*; if *False*, BADASS does not test for outflows and instead does whatever you tell it to. if *True*, BADASS performs maximum likelihood fitting of outflows, using monte carlo bootstrap fitting to determine uncertainties, and uses the BADASS prescription for determining the presence of outflows.  If all of the BADASS outflow criteria are satisfied, the final model includes outflow components.  The BADASS outflow criteria to justify the inclusion of outflow components are the following:
 
 1. <img src="https://render.githubusercontent.com/render/math?math=(%5Crm%7BFWHM%7D_%7B%5Crm%7B%5BOIII%5D%2Ccore%7D%7D%2B%5Cdelta%20%5Crm%7BFWHM%7D_%7B%5Crm%7B%5BOIII%5D%2Ccore%7D%7D)%20%3C%20(%5Crm%7BFWHM%7D_%7B%5Crm%7B%5BOIII%5D%2Coutflow%7D%7D-%5Cdelta%20%5Crm%7BFWHM%7D_%7B%5Crm%7B%5BOIII%5D%2Coutflow%7D%7D)">
 2. <img src="https://render.githubusercontent.com/render/math?math=(v_%7B%5Crm%7B%5BOIII%5D%2Ccore%7D%7D-%5Cdelta%20v_%7B%5Crm%7B%5BOIII%5D%2Ccore%7D%7D)%20%3E%20(v_%7B%5Crm%7B%5BOIII%5D%2Coutflow%7D%7D%2B%5Cdelta%20v_%7B%5Crm%7B%5BOIII%5D%2Coutflow%7D%7D)">
 3. <img src="https://render.githubusercontent.com/render/math?math=(A_%7B%5Crm%7B%5BOIII%5D%2Ccore%7D%7D-%5Cdelta%20A_%7B%5Crm%7B%5BOIII%5D%2Ccore%7D%7D)%20%3E%203%5Csigma_%7B%5Crm%7Bnoise%7D%7D"> 
 
-**mcbs_niter**: *int*; *Default: 10*; the number of monte carlo bootstrap simulations for outflow testing.  If set to 0, outflows will not be tested for.
+**`mcbs_niter`**: *int*; *Default: 10*; the number of monte carlo bootstrap simulations for outflow testing.  If set to 0, outflows will not be tested for.
 
 # Autocorrelation/Convergence Options
 
 ![](https://github.com/remingtonsexton/BADASS2/blob/master/images/BADASS_usage_2.png)
 
-**auto_stop**:
+**`auto_stop`**: *bool*; *Default: True*; if set to *True*, autocorrelation is used to automatically stop the fitting process when a convergence criteria (`conv_type`) is achieved. 
 
-****:
+**`conv_type`**: *str*; *Default: "all"*; *options: "all", "median", "mean", list of parameters*; mode of convergence.  Convergence of 'all' ensures all fitting parameters have achieved the desired `ncor_times` and `autocorr_tol` criteria, while "median" and "mean" only ensure that `ncor_times` and `autocorr_tol` criteria have been met for the median or mean of all parameters, respectively.  A list of valid parameters is also acceptable to ensure specific parameters have achieved convergence even if others have not.  In general "median" requires the fewest number of iterations and is not sensitive to poorly-constrained parameters, and "all" and "mean" require the most number of iterations and are much more sensitive to fluctuations in calculated autocorrelation times.  A list of parameters is suitable in cases where one is only interested in certain spectral features.
 
-****:
+**`min_samp`**: *int*; *Default: 2500*; if `auto_stop=True`, then the `burn_in` is the iteration at which convergence is achieved, and `min_samp` is the number of iterations *past convergence* used for sampling (the samples used for histograms and estimating best-fit parameters and uncertainties.  If for some reason the parameters "jump out" of convergence, the `burn_in` will reset and BADASS will continue to sample until convergence is met again, and will again set the `burn_in` when convergence is met.  
 
-****:
+**`ncor_times`**: *int or float*; *Default=10*; The number of integrated autocorrelation times (iterations) needed for convergence.  We recommend a minimum of `ncor_times=2.0`.  In general, it will require more than 2.0 autocorrelation times to calculate the autocorrelation time for a parameter chain.  Increasing `ncor_times` ensures that the parameter chain has stopped exploring the parameter space and is ready to begin sampling for the posterior distribution. 
 
-****:
+**`autocorr_tol`d**: *int or float*; *Default=5*; the percent change in the current integrated autocorrelation time and the previously calculated integrated autocorrelation time.  The `write_iter` determines how often BADASS checks a parameter's integrated autocorrelation time.  In general, we find that `autocorr_tol=5` (a 5% change) is acceptable for a converged parameter chain.  A parameter chain that diverges more than 10% in 100 iterations could still be exploring the parameter space for a stable solution.  A `autocorr_tol=1` (a 1% change) typically requires many more iterations than necessary for convergence. 
 
-****:
+**`write_iter`**: *int*; *Default=100*;
 
-****:
+**`write_thresh`**: *int*; *Default=100*;
 
-****:
+**`burn_in`**: *int*; *Default=47500*;
 
+**`min_iter`**: *int*; *Default=100*;
+
+**`max_iter`**: *int*; *Default=50000*;
 
 ## Model Options
 
