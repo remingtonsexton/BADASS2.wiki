@@ -32,13 +32,14 @@
 
 **`write_iter`**: *int*; *Default=100*; the frequency at which BADASS writes the current parameter values (median walker positions).  If `auto_stop=True`, then BADASS checks for convergence every `write_iter` iterations for convergence.
 
-**`write_thresh`**: *int*; *Default=100*;
+**`write_thresh`**: *int*; *Default=100*; the iteration at which writing (and checking for convergence if `auto_stop=True`) begins. 
 
-**`burn_in`**: *int*; *Default=47500*;
+**`burn_in`**: *int*; *Default=47500*; if `auto_stop=False` then this serves as the burn-in for a maximum number of iterations.  If `auto_stop=True`, this value is ignored.
 
-**`min_iter`**: *int*; *Default=100*;
+**`min_iter`**: *int*; *Default=100*; the minimum number of iterations BADASS performs before stopping.  This is true regardless of the value of `auto_stop`.
 
-**`max_iter`**: *int*; *Default=50000*;
+**`max_iter`**: *int*; *Default=50000*; the maximum number of iterations BADASS performs before stopping.  This value is ignored if `auto_stop=True`.
+
 
 ## Model Options
 
