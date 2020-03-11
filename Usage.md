@@ -30,7 +30,7 @@
 
 **`autocorr_tol`d**: *int or float*; *Default=5*; the percent change in the current integrated autocorrelation time and the previously calculated integrated autocorrelation time.  The `write_iter` determines how often BADASS checks a parameter's integrated autocorrelation time.  In general, we find that `autocorr_tol=5` (a 5% change) is acceptable for a converged parameter chain.  A parameter chain that diverges more than 10% in 100 iterations could still be exploring the parameter space for a stable solution.  A `autocorr_tol=1` (a 1% change) typically requires many more iterations than necessary for convergence. 
 
-**`write_iter`**: *int*; *Default=100*;
+**`write_iter`**: *int*; *Default=100*; the frequency at which BADASS writes the current parameter values (median walker positions).  If `auto_stop=True`, then BADASS checks for convergence every `write_iter` iterations for convergence.
 
 **`write_thresh`**: *int*; *Default=100*;
 
