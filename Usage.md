@@ -57,18 +57,20 @@ These options are more-or-less self explanatory.  One can fit components appropr
 
 **`fit_power`**: *Default=True*; this fits a power-law component (steepness decreasing with increasing wavelength) to simulate the effect of the AGN continuum. 
 
-**``**: *Default=True*; 
+**`fit_broad`**: *Default=True*; broad permitted emission lines commonly seen in Type 1 AGN.  
 
-- Broad permitted and narrow forbidden emission line features. 
-- AGN power-law continuum. 
-- "Blue-wing" outflow emission components found in narrow-line emission.
+**``*fit_narrow*: *Default=True*; narrow forbidden emission lines seen in both Type 1 and Type 2 AGN, and some starforming galaxies. 
+
+**`fit_outflows`**: *Default=True*; fitting of blueshifted (or "blue wing") emission in narrow-line features, indicative of outflowing NLR gas.  If `test_outflows=True`, and if BADASS determines that the inclusion of an "outflow" component does not satisfy the outflow criterion (read above), then `fit_outflows` is overridden to `False`.
+
+**`tie_narrow`**: *Default=False*; tying all narrow-line widths (FWHM) together across the entire wavelength range is a common option in many fitting pipelines.  This is not recommended since different atomic families of lines can have different kinematics (and this is measurable!), however it is included as an option.
+
+Examples of these spectral components can be seen in the example fit below:
 
 ![](https://github.com/remingtonsexton/BADASS2/blob/master/images/BADASS_model_options.png)
 
-
-
-### 
-
 ## The Main Function
+
+All of the above options are fed into the `run_BADASS()` function as such:
 
 ![](https://github.com/remingtonsexton/BADASS2/blob/master/images/BADASS_usage_4.png)
