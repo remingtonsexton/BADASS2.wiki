@@ -6,7 +6,7 @@
 
 **`fit_reg`**: *tuple/list of length (2,)*; *Default: (4400,5800) # Hb/[OIII]/Mg1b/FeII region* ; the minimum and maximum desired fitting wavelength in angstroms, for example (4400,7000).  This is passed to the `determine_fit_reg()` function to check if this region is valid and and which emission lines to fit.
 
-**`good_thresh`**: *float [0.0,1.0]*; *Default: 0.0*; the cutoff for minimum fraction of "good" pixels (determined by SDSS) within the fitting range to allow for fitting of a given spectrum.  If the spectrum has fewer good pixels than this value, BADASS skips over it and moves onto the next spectrum.
+**`good_thresh`**: *float [0.0,1.0]*; *Default: 0.5*; the cutoff for minimum fraction of "good" pixels (determined by SDSS) within the fitting range to allow for fitting of a given spectrum.  If the spectrum has fewer good pixels than this value, BADASS skips over it and moves onto the next spectrum.
 
 **`test_outflows`**: *bool*; *Default: True*; if *False*, BADASS does not test for outflows and instead does whatever you tell it to. if *True*, BADASS performs maximum likelihood fitting of outflows, using monte carlo bootstrap fitting to determine uncertainties, and uses the BADASS prescription for determining the presence of outflows.  If all of the BADASS outflow criteria are satisfied, the final model includes outflow components.  The BADASS outflow criteria to justify the inclusion of outflow components are the following:
 
@@ -19,6 +19,8 @@
 # Autocorrelation/Convergence Options
 
 ![](https://github.com/remingtonsexton/BADASS2/blob/master/images/BADASS_usage_2.png)
+
+**`nwalkers`**: *int*; *Default: 100*; number of "walkers" per parameter used by emcee to explore each parameter space.  The minimum number of walkers is 2 x ( # of parameters), set by emcee.
 
 **`auto_stop`**: *bool*; *Default: True*; if set to *True*, autocorrelation is used to automatically stop the fitting process when a convergence criteria (`conv_type`) is achieved. 
 
