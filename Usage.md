@@ -16,6 +16,8 @@
 
 **`mcbs_niter`**: *int*; *Default: 10*; the number of monte carlo bootstrap simulations for outflow testing.  If set to 0, outflows will not be tested for.
 
+**`min_sn_losvd`**: *int*; *Default: 2*; minimum S/N threshold for fitting the LOSVD.  Below this threshold, BADASS does not perform template fitting with pPXF and instead uses a 5.0 Gyr SSP galaxy template as a stand-in for the stellar continuum.
+
 # Autocorrelation/Convergence Options
 
 ![](https://github.com/remingtonsexton/BADASS2/blob/master/figures/BADASS_usage_2.png)
