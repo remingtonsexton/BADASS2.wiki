@@ -47,7 +47,21 @@
 
 ![](https://github.com/remingtonsexton/BADASS2/blob/master/images/BADASS_usage_3.png)
 
-These options are more-or-less self explanatory.  One can fit components appropriate (or not appropriate) for the types of objects they are fitting.  Broad and narrow FeII templates are taken from 
+These options are more-or-less self explanatory.  One can fit components appropriate (or not appropriate) for the types of objects they are fitting.  We summarize each component below:
+
+**`fit_feii`**: *Default=True*; Broad and narrow FeII templates are taken from [Véron-Cetty et al. (2004)](https://ui.adsabs.harvard.edu/abs/2004A%26A...417..515V/abstract) with each line modeled using a Gaussian.  FeII emission can be very strong in some Type 1 (broad line) AGN, but is almost undetectable in Type 2 (narrow line) AGN.
+
+**`fit_losvd`**: *Default=True*; Stellar line-of-sight velocity distribution (LOSVD) using Penalized Pixel-Fitting ([pPXF](https://www-astro.physics.ox.ac.uk/~mxc/software/#ppxf), [Cappellari et al. (2017)](https://ui.adsabs.harvard.edu/abs/2017MNRAS.466..798C/abstract)) using templates from the [Indo-U.S. Library of Coudé Feed Stellar Spectra](https://www.noao.edu/cflib/) ([Valdes et al. (2004)](https://ui.adsabs.harvard.edu/abs/2004ApJS..152..251V/abstract)) in the optical region 3460 Å - 9464 Å.  This is used to obtain stellar kinematics in spectra with resolvable absorption features, such as stellar velocity and dispersion.  If the S/N of the continuum (determined by the initial maximum likelihood fit) is less than 2.0, then `fit_losvd` is set to `False` by BADASS, since most of the time, trying to fit stellar features with S/N<5.0 produces non-sensical uncertainties.
+
+**`fit_host`**: *Default=True*; this fits a 5.0 Gyr SSP galaxy template for the maximum likelihood fit.  This is only used to help estimate the continuum level with objects with strong stellar continuum, and weaker power-law continuum contribution.
+
+**`fit_power`**: *Default=True*; this fits a power-law component (steepness decreasing with increasing wavelength) to simulate the effect of the AGN continuum. 
+
+**``**: *Default=True*; 
+
+- Broad permitted and narrow forbidden emission line features. 
+- AGN power-law continuum. 
+- "Blue-wing" outflow emission components found in narrow-line emission.
 
 ![](https://github.com/remingtonsexton/BADASS2/blob/master/images/BADASS_model_options.png)
 
