@@ -1,4 +1,4 @@
 #### Table of Contents
-##### Home []()
-##### Installation []()
-##### Usage []()
+##### [Home](https://github.com/remingtonsexton/BADASS2/wiki)
+##### [Installation]()
+##### [Usage]()
