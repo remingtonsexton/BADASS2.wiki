@@ -47,6 +47,14 @@
 
 ![](https://github.com/remingtonsexton/BADASS2/blob/master/images/BADASS_usage_3.png)
 
+These options are more-or-less self explanatory.  One can fit components appropriate (or not appropriate) for the types of objects they are fitting.  Broad and narrow FeII templates are taken from 
+
+![](https://github.com/remingtonsexton/BADASS2/blob/master/images/BADASS_model_options.png)
+
+
+
+### 
+
 ## The Main Function
 
 ![](https://github.com/remingtonsexton/BADASS2/blob/master/images/BADASS_usage_4.png)
