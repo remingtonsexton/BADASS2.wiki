@@ -2,7 +2,7 @@
 
 ## Fitting Options
  
-![](https://github.com/remingtonsexton/BADASS2/blob/master/images/BADASS_usage_1.png)
+![](https://github.com/remingtonsexton/BADASS2/blob/master/figures/BADASS_usage_1.png)
 
 **`fit_reg`**: *tuple/list of length (2,)*; *Default: (4400,5800) # Hb/[OIII]/Mg1b/FeII region* ; the minimum and maximum desired fitting wavelength in angstroms, for example (4400,7000).  This is passed to the `determine_fit_reg()` function to check if this region is valid and and which emission lines to fit.
 
@@ -18,7 +18,7 @@
 
 # Autocorrelation/Convergence Options
 
-![](https://github.com/remingtonsexton/BADASS2/blob/master/images/BADASS_usage_2.png)
+![](https://github.com/remingtonsexton/BADASS2/blob/master/figures/BADASS_usage_2.png)
 
 **`nwalkers`**: *int*; *Default: 100*; number of "walkers" per parameter used by emcee to explore each parameter space.  The minimum number of walkers is 2 x ( # of parameters), set by emcee.
 
@@ -45,7 +45,7 @@
 
 ## Model Options
 
-![](https://github.com/remingtonsexton/BADASS2/blob/master/images/BADASS_usage_3.png)
+![](https://github.com/remingtonsexton/BADASS2/blob/master/figures/BADASS_usage_3.png)
 
 These options are more-or-less self explanatory.  One can fit components appropriate (or not appropriate) for the types of objects they are fitting.  We summarize each component below:
 
@@ -67,10 +67,10 @@ These options are more-or-less self explanatory.  One can fit components appropr
 
 Examples of these spectral components can be seen in the example fit below:
 
-![](https://github.com/remingtonsexton/BADASS2/blob/master/images/BADASS_model_options.png)
+![](https://github.com/remingtonsexton/BADASS2/blob/master/figures/BADASS_model_options.png)
 
 ## The Main Function
 
 All of the above options are fed into the `run_BADASS()` function as such:
 
-![](https://github.com/remingtonsexton/BADASS2/blob/master/images/BADASS_usage_4.png)
+![](https://github.com/remingtonsexton/BADASS2/blob/master/figures/BADASS_usage_4.png)
