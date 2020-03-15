@@ -53,7 +53,7 @@ These options are more-or-less self explanatory.  One can fit components appropr
 
 **`fit_losvd`**: *Default=True*; Stellar line-of-sight velocity distribution (LOSVD) using Penalized Pixel-Fitting ([pPXF](https://www-astro.physics.ox.ac.uk/~mxc/software/#ppxf), [Cappellari et al. (2017)](https://ui.adsabs.harvard.edu/abs/2017MNRAS.466..798C/abstract)) using templates from the [Indo-U.S. Library of Coudé Feed Stellar Spectra](https://www.noao.edu/cflib/) ([Valdes et al. (2004)](https://ui.adsabs.harvard.edu/abs/2004ApJS..152..251V/abstract)) in the optical region 3460 Å - 9464 Å.  This is used to obtain stellar kinematics in spectra with resolvable absorption features, such as stellar velocity and dispersion.  If the S/N of the continuum (determined by the initial maximum likelihood fit) is less than 2.0, then `fit_losvd` is set to `False` by BADASS, since most of the time, trying to fit stellar features with S/N<5.0 produces non-sensical uncertainties.
 
-**`fit_host`**: *Default=True*; this fits a 5.0 Gyr SSP galaxy template for the maximum likelihood fit.  This is only used to help estimate the continuum level with objects with strong stellar continuum, and weaker power-law continuum contribution.
+**`fit_host`**: *Default=True*; this fits a 5.0 Gyr SSP galaxy template for the maximum likelihood fit.  If it is determined that the S/N of the spectra is too low to fit the LOSVD (S/N<2), then this simple host galaxy template takes the place of the spectral template fitting.
 
 **`fit_power`**: *Default=True*; this fits a power-law component (steepness decreasing with increasing wavelength) to simulate the effect of the AGN continuum. 
 
