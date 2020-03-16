@@ -48,5 +48,5 @@ Below we show an example data model for the FITS-HDU of `best_model_components.f
 print(tbdata.columns)
 ```
 which shows
-![](https://github.com/remingtonsexton/BADASS2/blob/master/figures/BADASS_output_bestfit_comp.png)
 
+<img align="middle" src="https://github.com/remingtonsexton/BADASS2/blob/master/figures/BADASS_output_bestfit_comp.png" width="500")
