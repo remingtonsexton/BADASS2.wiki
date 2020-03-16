@@ -49,4 +49,23 @@ print(tbdata.columns)
 ```
 which shows
 
-<img align="middle" src="https://github.com/remingtonsexton/BADASS2/blob/master/figures/BADASS_output_bestfit_comp.png" width="500")
+<p align="center">
+<img src="https://github.com/remingtonsexton/BADASS2/blob/master/figures/BADASS_output_bestfit_comp.png" width="400" />
+</p>
+
+#### Best-fit Parameters & Uncertainties 
+
+All best-fit parameter values and their upper and lower 1-sigma uncertainties are stored in `par_table.fits` files so they can be more quickly accessed than from a text file.  These are most easily accessed using the (`astropy.table`](https://docs.astropy.org/en/stable/table/pandas.html) module, which can convert a FITS table into a Pandas [DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html):
+
+```
+from astropy.table import Table  
+
+table = Table.read('par_table.fits')
+pandas_df = table.to_pandas()
+print pandas_df
+```
+which shows
+
+<p align="center">
+<img src="https://github.com/remingtonsexton/BADASS2/blob/master/figures/BADASS_output_partable.png" width="400" />
+</p>
