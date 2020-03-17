@@ -2,19 +2,19 @@
 
 BADASS produces a number of different outputs for the user at the end of the fitting process.  We summarize these below.
 
-### Best-fit Model
+## Best-fit Model
 
 This is simply a figure that shows the data, model, residuals, and best-fit components, to visually ascertain the quality of the fit. 
 
 ![](https://github.com/remingtonsexton/BADASS2/blob/master/figures/BADASS_output_bestfit.png)
 
-### Parameter Chains, Histograms, Best-fit Values & Uncertainties
+## Parameter Chains, Histograms, Best-fit Values & Uncertainties
 
 For every parameter that is fit, BADASS outputs a figure to visualize the full parameter chain and all walkers, the burn-in, and the final posterior histogram with the best-fit values and uncertainties.  The purpose of these is for visual inspection of the parameter chain to observe its behavior during the fitting process, to get a sense of how well initial parameters were fit, and how walkers behave as the fit progresses.
 
 ![](https://github.com/remingtonsexton/BADASS2/blob/master/figures/BADASS_output_chain.png)
 
-### Log File
+## Log File
 
 The entire fitting process, including selected options, is recorded in a text file for reference purposes.  It provides:
 - File location
@@ -29,7 +29,7 @@ The entire fitting process, including selected options, is recorded in a text fi
 
 ![](https://github.com/remingtonsexton/BADASS2/blob/master/figures/BADASS_output_logfile.png)
 
-#### Best-fit Model Components
+## Best-fit Model Components
 
 Best-fit model components are stored as arrays in `best_model_components.fits` files to reproduce the best-fit model figures as shown above.  This can be accessed using the [`astropy.io.fits`](https://docs.astropy.org/en/stable/io/fits/) module, for example:
 ```
@@ -53,7 +53,7 @@ which shows
 <img src="https://github.com/remingtonsexton/BADASS2/blob/master/figures/BADASS_output_bestfit_comp.png" width="400" />
 </p>
 
-#### Best-fit Parameters & Uncertainties 
+## Best-fit Parameters & Uncertainties 
 
 All best-fit parameter values and their upper and lower 1-sigma uncertainties are stored in `par_table.fits` files so they can be more quickly accessed than from a text file.  These are most easily accessed using the (`astropy.table`](https://docs.astropy.org/en/stable/table/pandas.html) module, which can convert a FITS table into a Pandas [DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html):
 
