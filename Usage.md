@@ -100,6 +100,29 @@ Examples of the aforementioned spectral components can be seen in the example fi
 
 ![](https://github.com/remingtonsexton/BADASS2/blob/master/figures/BADASS_model_options.png)
 
+## Plotting Options
+
+![](https://github.com/remingtonsexton/BADASS2/blob/master/figures/BADASS_usage_4.png)
+
+**`plot_param_hist`**: *Default: True*  
+For each free parameter fit by emcee, BADASS outputs a figure that contains a histogram of the MCMC samples, the best-fit values and uncertainties, and a plot of the MCMC chain, as shown below:
+
+![](https://github.com/remingtonsexton/BADASS2/blob/master/figures/BADASS_output_chain.png)
+
+**`plot_flux_hist`**: *Default: True*  
+
+**`plot_lum_hist`**: *Default: True*  
+
+**`plot_mbh_hist`**: *Default: True*  
+
+**`plot_corner`**: *Default: True*  
+
+**`plot_bpt`**: *Default: True*  
+
+## Multiprocessing Options
+
+![](https://github.com/remingtonsexton/BADASS2/blob/master/figures/BADASS_usage_5.png)
+
 ## The Main Function
 
 All of the above options are fed into the `run_BADASS()` function as such:
