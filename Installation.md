@@ -11,6 +11,9 @@ As of BADASS v6.0.1, the following packages are required (Python 2.7):
 - `astroquery 0.3.9`
 - `emcee 2.2.1`
 - `natsort 5.5.0`
+- `corner 2.2.0`
+
+BADASS has been testing successfully on Python 3.
 
 The code is run entirely through the Jupyter Notebook interface, and is set up to run on the four included SDSS spectra in the ".../example_spectra/" folder, one at a time.  If one chooses to fit numerous spectra consecutively, this is the recommended directory structure:
 
