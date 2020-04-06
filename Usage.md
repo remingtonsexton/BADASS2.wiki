@@ -4,7 +4,6 @@
  
 ![](https://github.com/remingtonsexton/BADASS2/blob/master/figures/BADASS_usage_1.png)
 
-<dl>
 **`fit_reg`**: *tuple/list of length (2,)*; *Default: (4400,5800) # Hb/[OIII]/Mg1b/FeII region*; the minimum and maximum desired fitting wavelength in angstroms, for example (4400,7000).  This is passed to the `determine_fit_reg()` function to check if this region is valid and and which emission lines to fit.
 
 </dl>
