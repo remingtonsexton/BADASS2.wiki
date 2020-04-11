@@ -2,12 +2,25 @@
 
 ## Fitting Options
  
-![](https://github.com/remingtonsexton/BADASS2/blob/master/figures/BADASS_usage_1.png)
+```python 
+#################################### Options ###################################
+# Fitting Parameters
+fit_reg       = (4400,5800) # Fitting region; Indo-US Library=(3460,9464)
+good_thresh   = 0.0 # percentage of "good" pixels required in fig_reg for fit.
+# Outflow Testing Parameters
+test_outflows      = True 
+outflow_test_niter = 10 # number of monte carlo iterations for outflows
+# Maximum Likelihood Fitting for Final Model Parameters
+max_like_niter = 10 # number of maximum likelihood iterations
+# LOSVD parameters
+min_sn_losvd  = 10  # minimum S/N threshold for fitting the LOSVD
+################################################################################
+```
 
 **`fit_reg`**: *tuple/list of length (2,)*; *Default: (4400,5800) # Hb/[OIII]/Mg1b/FeII region*  
 the minimum and maximum desired fitting wavelength in angstroms, for example (4400,7000).  This is passed to the `determine_fit_reg()` function to check if this region is valid and and which emission lines to fit.
 
-**`good_thresh`**: *float [0.0,1.0]*; *Default: 0.5*  
+**`good_thresh`**: *float [0.0,1.0]*; *Default: 0.0*  
 the cutoff for minimum fraction of "good" pixels (determined by SDSS) within the fitting range to allow for fitting of a given spectrum.  If the spectrum has fewer good pixels than this value, BADASS skips over it and moves onto the next spectrum.
 
 **`test_outflows`**: *bool*; *Default: True*  
@@ -20,10 +33,10 @@ if *False*, BADASS does not test for outflows and instead does whatever you tell
 **`outflow_test_niter`**: *int*; *Default: 10*  
 the number of monte carlo bootstrap simulations for outflow testing.  If set to 0, BADASS will not test for outflows.
 
-**`max_like_niter`**: *int*; *Default: 1*  
+**`max_like_niter`**: *int*; *Default: 10*  
 Maximum likelihood fitting of the region defined by `fit_reg`, which can be larger than the region used for outflow testing.  Only one iteration is required, however, more iterations can be performed to obtain better initial parameter values for emcee.  If one elects to only use maximum likelihood fitting (`mcmc_fit=False`), one can perform as many `max_like_niter` iterations to obtain parameter uncertainties in the similar bootstrap method used to test for outflows.
 
-**`min_sn_losvd`**: *int*; *Default: 2*  
+**`min_sn_losvd`**: *int*; *Default: 10*  
 minimum S/N threshold for fitting the LOSVD.  Below this threshold, BADASS does not perform template fitting with pPXF and instead uses a 5.0 Gyr SSP galaxy template as a stand-in for the stellar continuum.
 
 # MCMC & Autocorrelation/Convergence Options
