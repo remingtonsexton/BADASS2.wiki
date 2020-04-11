@@ -41,7 +41,22 @@ minimum S/N threshold for fitting the LOSVD.  Below this threshold, BADASS does 
 
 # MCMC & Autocorrelation/Convergence Options
 
-![](https://github.com/remingtonsexton/BADASS2/blob/master/figures/BADASS_usage_2.png)
+```python
+######################### MCMC algorithm parameters ############################
+mcmc_fit      = True # Perform robust fitting using emcee
+nwalkers      = 100  # Number of emcee walkers; min = 2 x N_parameters
+auto_stop     = True # Automatic stop using autocorrelation analysis
+conv_type     = 'median' # 'median', 'mean', 'all', or (tuple) of parameters
+min_samp      = 2500  # min number of iterations for sampling post-convergence
+ncor_times    = 10.0  # number of autocorrelation times for convergence
+autocorr_tol  = 10.0  # percent tolerance between checking autocorr. times
+write_iter    = 100   # write/check autocorrelation times interval
+write_thresh  = 100   # when to start writing/checking parameters
+burn_in       = 47500 # burn-in if max_iter is reached
+min_iter      = 100   # min number of iterations before stopping
+max_iter      = 50000 # max number of MCMC iterations
+################################################################################
+```
 
 **`mcmc_fit`**: *bool*; *Default: True*  
 while it is *highly recommended* one uses MCMC for parameter estimation, we leave it as an option to turn off for faster (but less accurate) maximum likelihood estimation.  If `mcmc_fit=False`, then BADASS performs `max_like_niter` bootstrap iterations to estimate parameter values and uncertainties.  It will then output the best fit values and spectral components is FITS files.
@@ -81,7 +96,18 @@ the maximum number of iterations BADASS performs before stopping.  This value is
 
 ## Model Options
 
-![](https://github.com/remingtonsexton/BADASS2/blob/master/figures/BADASS_usage_3.png)
+```python
+######################## Fit component options #################################
+fit_feii      = True # fit broad and narrow FeII emission
+fit_losvd     = True # fit LOSVD (stellar kinematics) in final model
+fit_host      = True # fit host-galaxy using template (if fit_LOSVD turned off)
+fit_power     = True # fit AGN power-law continuum
+fit_broad     = True # fit broad lines (Type 1 AGN)
+fit_narrow    = True # fit narrow lines
+fit_outflows  = True # fit outflows;
+tie_narrow    = False  # tie narrow widths (don't do this)
+################################################################################
+```
 
 These options are more-or-less self explanatory.  One can fit components appropriate (or not appropriate) for the types of objects they are fitting.  We summarize each component below:
 
@@ -113,9 +139,25 @@ Examples of the aforementioned spectral components can be seen in the example fi
 
 ![](https://github.com/remingtonsexton/BADASS2/blob/master/figures/BADASS_model_options.png)
 
-## Plotting Options
+## Plotting & Output Options
 
-![](https://github.com/remingtonsexton/BADASS2/blob/master/figures/BADASS_usage_4.png)
+```python
+plot_param_hist = True  # Plot MCMC histograms and chains for each parameter
+plot_flux_hist  = True  # Plot MCMC hist. and chains for component fluxes
+plot_lum_hist   = True  # Plot MCMC hist. and chains for component luminosities
+plot_mbh_hist   = True  # Plot MCMC hist. for estimated AGN lum. and BH masses
+plot_corner     = False # Plot corner plot of relevant parameters; Corner plots 
+                        # of free paramters can be quite large require a PDF 
+                        # output, and have significant time and space overhead, 
+                        # so we set this to False by default. 
+plot_bpt        = True  # Plot BPT diagram 
+write_chain     = False # Write MCMC chains for all paramters, fluxes, and
+                        # luminosities to a FITS table We set this to false 
+                        # because MCMC_chains.FITS file can become very large, 
+                        # especially  if you are running multiple objects.  
+                        # You only need this if you want to reconstruct chains 
+                        # and histograms. 
+```
 
 **`plot_param_hist`**: *Default: True*  
 For each free parameter fit by emcee, BADASS outputs a figure that contains a histogram of the MCMC samples, the best-fit values and uncertainties, and a plot of the MCMC chain, as shown below:
@@ -131,8 +173,8 @@ For each spectral component (i.e., emission lines, stellar continuum, power-law 
 **`plot_mbh_hist`**: *Default: True*  
 If broad H![$\alpha$](https://render.githubusercontent.com/render/math?math=%24%5Calpha%24) and/or H![$\beta$](https://render.githubusercontent.com/render/math?math=%24%5Cbeta%24) are included in the fit, BADASS will estimate the BH mass from the H![$\alpha$](https://render.githubusercontent.com/render/math?math=%24%5Calpha%24) width and luminosity using the equation from [Woo et al. 2015](https://ui.adsabs.harvard.edu/abs/2015ApJ...801...38W/abstract), and/or the H![$\beta$](https://render.githubusercontent.com/render/math?math=%24%5Cbeta%24) beta width and luminosity using the equation from [Sexton et al. 2019](https://ui.adsabs.harvard.edu/abs/2019ApJ...878..101S/abstract).  Black hole masses are written to the `par_table.fits` file. 
 
-**`plot_corner`**: *Default: True*  
-Do you like corner plots? Well here you go.  BADASS will make a full corner plot of every free parameter, no matter how many there are.  Keep in mind that rendering such a large image requires a PDF format and some computational overhead.  This plot should only be used to assess *how emcee performs in fitting free parameters* and nothing else. 
+**`plot_corner`**: *Default: False*  
+Do you like corner plots? Well here you go.  BADASS will make a full corner plot of every free parameter, no matter how many there are.  Keep in mind that rendering such a large image requires a PDF format and some computational overhead.  Therefore, we set this to *False* by default.  This plot should only be used to assess *how emcee performs in fitting free parameters* and nothing else. 
 
 ![](https://github.com/remingtonsexton/BADASS2/blob/master/figures/BADASS_output_corner.png)
 
@@ -141,9 +183,17 @@ If marrow H![$\alpha$](https://render.githubusercontent.com/render/math?math=%24
 
 ![](https://github.com/remingtonsexton/BADASS2/blob/master/figures/BADASS_output_BPT.png)
 
+**`write_chain`**: *Default: False* 
+Write the full flattened MCMC chain (# walkers x # iterations) to a FITS file.  We set this to *False*, because the file can get quite large, and takes up a lot of space if one is fitting many spectra.  One should only need this file if one wants to reconstruct chains and re-compute histograms. 
+
 ## Multiprocessing Options
 
-![](https://github.com/remingtonsexton/BADASS2/blob/master/figures/BADASS_usage_5.png)
+```python
+######################## Multiprocessing options ###############################
+threads = 4 # number of processes per object
+################################################################################
+
+```
 
 **`threads`**: *Default: 4*  
 emcee is capable of multiprocessing however performance is system dependent.  For a 2017 multi-core MacBook Pro, 4 simultaneous threads is optimal.  You may see better or worse performance depending on how many threads you choose and your system's hardware, so use with caution! 
@@ -153,4 +203,41 @@ emcee is capable of multiprocessing however performance is system dependent.  Fo
 
 All of the above options are fed into the `run_BADASS()` function as such:
 
-![](https://github.com/remingtonsexton/BADASS2/blob/master/figures/BADASS_usage_6.png)
+```python
+ # Call the main function in BADASS
+    badass.run_BADASS(file,run_dir,temp_dir,
+                      fit_reg=fit_reg, 
+                      good_thresh=good_thresh,
+                      test_outflows=test_outflows, 
+                      outflow_test_niter=outflow_test_niter,
+                      max_like_niter=max_like_niter, 
+                      min_sn_losvd=min_sn_losvd,
+                      mcmc_fit=mcmc_fit, 
+                      nwalkers=nwalkers, 
+                      auto_stop=auto_stop, 
+                      conv_type=conv_type, 
+                      min_samp=min_samp, 
+                      ncor_times=ncor_times, 
+                      autocorr_tol=autocorr_tol,
+                      write_iter=write_iter, 
+                      write_thresh=write_thresh, 
+                      burn_in=burn_in, 
+                      min_iter=min_iter, 
+                      max_iter=max_iter,
+                      fit_feii=fit_feii, 
+                      fit_losvd=fit_losvd, 
+                      fit_host=fit_host, 
+                      fit_power=fit_power, 
+                      fit_broad=fit_broad, 
+                      fit_narrow=fit_narrow, 
+                      fit_outflows=fit_outflows, 
+                      tie_narrow=tie_narrow,
+                      plot_param_hist=plot_param_hist, 
+                      plot_flux_hist=plot_flux_hist, 
+                      plot_lum_hist=plot_lum_hist,
+                      plot_mbh_hist=plot_mbh_hist, 
+                      plot_corner=plot_corner,
+                      plot_bpt=plot_bpt,
+                      write_chain=write_chain,
+                      threads=threads)
+```
