@@ -256,6 +256,7 @@ All of the above options are fed into the `run_BADASS()` function as such:
                       fit_narrow=fit_narrow, 
                       fit_outflows=fit_outflows, 
                       tie_narrow=tie_narrow,
+                      outflow_test_pars=outflow_test_pars,
                       plot_param_hist=plot_param_hist, 
                       plot_flux_hist=plot_flux_hist, 
                       plot_lum_hist=plot_lum_hist,
