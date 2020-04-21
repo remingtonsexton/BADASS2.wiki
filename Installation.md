@@ -12,6 +12,7 @@ As of BADASS v7.3.0, the following packages are required (Python 2.7):
 - `emcee 2.2.1`
 - `natsort 5.5.0`
 - `corner 2.2.0`
+- `multiprocessing 0.70a1`
 - `psutil 5.6.7`
 
 The code is run entirely through the Jupyter Notebook interface, and is set up to run on the included SDSS spectrum file in the ".../examples/" folder.  If one wants to fit multiple spectra consecutively, simply add folders for each spectrum to the folder.  This is the recommended directory structure:
