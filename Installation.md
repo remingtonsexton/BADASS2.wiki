@@ -2,9 +2,9 @@
 
 The easiest way to get started is to simply clone the repository. 
 
-As of BADASS v7.1.0, the following packages are required (Python 2.7):
-- `numpy 1.11.3`
-- `scipy 1.1.0`
+As of BADASS v7.3.0, the following packages are required (Python 2.7):
+- `numpy 1.16.6`
+- `scipy 1.2.1`
 - `pandas 0.23.4`
 - `matplotlib 2.2.3`
 - `astropy 2.0.9`
@@ -12,8 +12,7 @@ As of BADASS v7.1.0, the following packages are required (Python 2.7):
 - `emcee 2.2.1`
 - `natsort 5.5.0`
 - `corner 2.2.0`
-
-BADASS has been tested successfully on Python 3. 
+- `psutil 5.6.7`
 
 The code is run entirely through the Jupyter Notebook interface, and is set up to run on the included SDSS spectrum file in the ".../examples/" folder.  If one wants to fit multiple spectra consecutively, simply add folders for each spectrum to the folder.  This is the recommended directory structure:
 
