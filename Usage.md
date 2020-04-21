@@ -13,7 +13,7 @@ outflow_test_niter = 10 # number of monte carlo iterations for outflows
 # Maximum Likelihood Fitting for Final Model Parameters
 max_like_niter = 10 # number of maximum likelihood iterations
 # LOSVD parameters
-min_sn_losvd  = 10  # minimum S/N threshold for fitting the LOSVD
+min_sn_losvd  = 20  # minimum S/N threshold for fitting the LOSVD
 ################################################################################
 ```
 
@@ -52,9 +52,9 @@ ncor_times    = 10.0  # number of autocorrelation times for convergence
 autocorr_tol  = 10.0  # percent tolerance between checking autocorr. times
 write_iter    = 100   # write/check autocorrelation times interval
 write_thresh  = 100   # when to start writing/checking parameters
-burn_in       = 47500 # burn-in if max_iter is reached
+burn_in       = 17500 # burn-in if max_iter is reached
 min_iter      = 100   # min number of iterations before stopping
-max_iter      = 50000 # max number of MCMC iterations
+max_iter      = 20000 # max number of MCMC iterations
 ################################################################################
 ```
 
@@ -138,6 +138,30 @@ tying all narrow-line widths (FWHM) together across the entire wavelength range 
 Examples of the aforementioned spectral components can be seen in the example fit below:
 
 ![](https://github.com/remingtonsexton/BADASS2/blob/master/figures/BADASS_model_options.png)
+
+## Outflow Testing Options
+
+```python
+############################# Outflow Test options #############################
+# Here one can choose how outflows are fit and tested for 
+# Amp. test   : outflow amp. must be N-sigma greater than noise
+# FWHM test   : outflow must have greater FWHM than core comp by N-sigma
+# VOFF test   : outflow must have a larger offset than core relative to rest;
+#               picks out only blueshifted outflows by N-sigma
+# Resid. test : there must be a measurable difference in residuals by N-sigma
+# Bounds. test: if paramters of fit reach bounds by N-sigma, 
+#               consider it a bad fit.
+outflow_test_pars={
+'amp_test':{'test':True,'nsigma':1.0}, # Amplitude-over-noise by n-sigma
+'fwhm_test':{'test':True,'nsigma':1.0}, # FWHM difference by n-sigma
+'voff_test':{'test':False,'nsigma':1.0}, # blueshift voff from core by n-sigma
+'resid_test':{'test':True,'nsigma':1.0}, # residual difference by n-sigma
+'bounds_test':{'test':True,'nsigma':1.0} # within bounds by n-sigma
+}
+################################################################################
+```
+
+*Note*: we turn the `voff_test` option off by default to allow for a range of blueshifted to redshifted outflow components.  If turned on, this test will only select blueshifted outflow components.
 
 ## Plotting & Output Options
 
