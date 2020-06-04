@@ -7,6 +7,7 @@
 # Fitting Parameters
 fit_reg       = (4400,5800) # Fitting region; Indo-US Library=(3460,9464)
 good_thresh   = 0.0 # percentage of "good" pixels required in fig_reg for fit.
+interp_bad    = False # interpolate over pixels SDSS flagged as 'bad' (careful!)
 # Outflow Testing Parameters
 test_outflows      = True 
 outflow_test_niter = 10 # number of monte carlo iterations for outflows
