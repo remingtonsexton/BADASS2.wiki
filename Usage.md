@@ -238,6 +238,7 @@ All of the above options are fed into the `run_BADASS()` function as such:
     badass.run_BADASS(file,run_dir,temp_dir,
                       fit_reg=fit_reg, 
                       good_thresh=good_thresh,
+                      interp_bad=interp_bad,
                       test_outflows=test_outflows, 
                       outflow_test_niter=outflow_test_niter,
                       max_like_niter=max_like_niter, 
