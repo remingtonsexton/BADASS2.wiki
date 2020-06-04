@@ -24,6 +24,9 @@ the minimum and maximum desired fitting wavelength in angstroms, for example (44
 **`good_thresh`**: *float [0.0,1.0]*; *Default: 0.0*  
 the cutoff for minimum fraction of "good" pixels (determined by SDSS) within the fitting range to allow for fitting of a given spectrum.  If the spectrum has fewer good pixels than this value, BADASS skips over it and moves onto the next spectrum.
 
+**`interp_bad`**: *bool*; *Default: False*
+Interpolate over pixels which SDSS flagged as bad due to sky line subtraction or cosmic rays.  Warning: if large portions of the fitting region are marked as bad pixels, this can cause BADASS to crash.  One should only use this if only a few pixels are affected by contamination.  
+
 **`test_outflows`**: *bool*; *Default: True*  
 if *False*, BADASS does not test for outflows and instead does whatever you tell it to. If *True*, BADASS performs maximum likelihood fitting of outflows, using monte carlo bootstrap resampling to determine uncertainties, and uses the BADASS prescription for determining the presence of outflows.  Testing for outflows requires the region from 4400 Å - 5800 Å included in the fitting region to accurately account for possible FeII emission.  This region is also required since [OIII] is used to constrain outflow parameters of the H-alpha/[NII]/[SII] outflows.  If all of the BADASS outflow criteria are satisfied, the final model includes outflow components.  The BADASS outflow criteria to justify the inclusion of outflow components are the following:
 
@@ -155,10 +158,10 @@ Examples of the aforementioned spectral components can be seen in the example fi
 # Bounds. test: if paramters of fit reach bounds by N-sigma, 
 #               consider it a bad fit.
 outflow_test_pars={
-'amp_test':{'test':True,'nsigma':1.0}, # Amplitude-over-noise by n-sigma
+'amp_test':{'test':True,'nsigma':3.0}, # Amplitude-over-noise by n-sigma
 'fwhm_test':{'test':True,'nsigma':1.0}, # FWHM difference by n-sigma
 'voff_test':{'test':False,'nsigma':1.0}, # blueshift voff from core by n-sigma
-'resid_test':{'test':True,'nsigma':1.0}, # residual difference by n-sigma
+'resid_test':{'test':True,'nsigma':2.0}, # residual difference by n-sigma
 'bounds_test':{'test':True,'nsigma':1.0} # within bounds by n-sigma
 }
 ################################################################################
