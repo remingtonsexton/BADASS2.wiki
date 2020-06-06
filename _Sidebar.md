@@ -4,6 +4,7 @@
 ##### [Usage](https://github.com/remingtonsexton/BADASS2/wiki/Usage)
 ##### [Output](https://github.com/remingtonsexton/BADASS2/wiki/Output)
 ##### [How to...](https://github.com/remingtonsexton/BADASS2/wiki/How-to...)
+##### [Known Issues](https://github.com/remingtonsexton/BADASS2/wiki/Known-Issues)
 ##### [Contributing](https://github.com/remingtonsexton/BADASS2/wiki/Contributing)
 ##### [Credits](https://github.com/remingtonsexton/BADASS2/wiki/Credits)
 ##### [License](https://github.com/remingtonsexton/BADASS2/wiki/License)
