@@ -1,5 +1,7 @@
 ## How to add an emission line to BADASS
 
+This may look complicated, but its really just a lot of copy, pasting, and changing a few variable names.  
+
 If one wishes to add (or remove) an emission line for BADASS to fit, one must modify the source code (`.py` file) in two places:
 1. **`initialize_mcmc()`** - to define the parameters to be fit, for example, amplitude, width, velocity offset, etc.  For example, if we want to add a broad H-beta emission line, 
 ```python
@@ -58,18 +60,22 @@ if all(comp in param_names for comp in ['br_Hb_amp','br_Hb_fwhm','br_Hb_voff'])=
 
 The first `if` statement check to see if the parameters needed to create the emission line component were added to the list of parameters to be fit using `initialize_mcmc()` (because without them you can't create the line model).  The following lines define components of the line.  These lines in the source code were written to be readable - not pythonic - so they could be understood by anybody seeing the code for the first time.
 
-**`br_hb_center`**:
+**`br_hb_center`**: the rest wavelength of the line in units of Angstroms.
 
-**`br_hb_amp`**:
+**`br_hb_amp`**: the amplitude parameter in units of flux density.
 
-**`br_hb_fwhm_res`**:
+**`br_hb_fwhm_res`**: the SDSS instrumental resolution interpolated at the rest wavelength of the emission line.
 
-**`br_hb_fwhm`**:
+**`br_hb_fwhm`**: the width (FWHM) parameter in units of km/s. We add this in quadrature to the instrumental resolution of the line so that BADASS returns the intrinsic width of the line.
 
-**`br_hb_voff`**:
+**`br_hb_voff`**: the velocity offset in units of km/s from rest wavelength.
 
-**`br_Hb`**:
+**`br_Hb`**: the above parameters are sent to the `gaussian()` function to return a model for the line.
 
-**`host_model`**:
+**`host_model`**: the line model is then subtracted from the data.  At the end the only thing should be left is stellar continuum (if any), which is then fit by pPXF.  All components are then added back to subtract from the data in the likelihood function.
 
-**`comp_dict['br_Hb']`**:
+**`comp_dict['br_Hb']`**: stores the line model in the component dictionary so it can be plot and stored later as output. Again, this require a valid `matplotlib` color.
+
+And thats it!
+
+If you wanted to tie the width of your line to another line, simply replace the with with the dictionary parameter width of the other line.  All of this can be done similarly for other components, such as a continuum model.  
