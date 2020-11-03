@@ -1,6 +1,6 @@
 ![](https://github.com/remingtonsexton/BADASS2/blob/master/figures/BADASS_logo.gif)
 
-Note: Support for BADASS for Python 2 has ended with Version 7.7.4, and will not receive any further updates. Please migrate to Python 3 and use BADASS3.
+# Note: Support for BADASS for Python 2 has ended with Version 7.7.4, and will not receive any further updates. Please migrate to Python 3 and use BADASS3.
 
 Ridiculous acronyms are a long-running joke in astronomy, but here, spectral fitting ain't no joke!
 
